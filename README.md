@@ -8,7 +8,7 @@ The work is presented through two standalone papers (L1/L2 partitioned for peer 
 
 ---
 
-## 📚 The Two Papers
+## 📚 The Three Papers
 
 ### Paper 1: The Modular Surface and the Krein Space
 *`papers/Modular_Surface_Krein.tex`*
@@ -24,6 +24,13 @@ This paper maps the discrete topology of the integers. It does not prove the Col
 - **L1:** The **Hexagonal Lemma** and the **Beal Shadow**: For odd \(n\), \(v_2(3n^2+1) = 2\) exactly. The values of Beal fail, but the depths align perfectly (\(19 + 6 = 25\)).
 - **L1/L2:** **Perfect Numbers as Smoothing Nodes**: Perfect numbers are geodesics that bypass chaos and funnel into the 5-family. Odd Perfect Numbers are structurally forbidden by the absence of a dyadic spine (the Guardian \(2\)).
 - **L1:** **Goldbach Reflection & Twin Prime 6-Shift**: Trigger parents reflect across the Collatz midpoint, and twin primes inherit a \(6\)-shift.
+
+### Paper 3: The Goldbach-Beal Hybrid
+*`papers/The_Goldbach_Beal_Hybrid.tex`*
+This paper synthesizes the additive constraint (Goldbach) and the exponential constraint (Beal) in the Mersenne primes. The Mersenne anchors (ratio 13.46) and the Riemann zeros (14.1347) are the two lines. The dyadic offset (0.6747) is the Goldbach reflection.
+- **L1:** The Mersenne prime is the Goldbach-Beal hybrid. The Perfect Number ratio converges to 14.46 (the dyadic swell). The Mersenne ratio converges to 13.46 (the anchor).
+- **L2:** The dyadic offset is the measure of the Goldbach reflection.
+- **L2:** GIMPS searches for the Mersenne anchors, not the Perfect Numbers. The Perfect Numbers are the byproduct.
 
 ---
 
