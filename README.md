@@ -50,7 +50,8 @@ This paper synthesizes the additive constraint (Goldbach) and the exponential co
 .
 ├── papers/
 │   ├── Modular_Surface_Krein.tex   # Paper 1: The continuous zeros
-│   └── Arithmetic_Medium.tex       # Paper 2: The discrete tree
+│   ├── Arithmetic_Medium.tex       # Paper 2: The discrete tree
+│   └── Goldbach_Beal_Hybrid.tex    # Paper 3: The mersenne anchor
 ├── lean/
 │   ├── PrimeStructure.lean         # L1: Prime Parent, Goldbach, Twin Primes
 │   ├── HexagonalLemma.lean         # L1: Beal Shadow, +3 offset 
