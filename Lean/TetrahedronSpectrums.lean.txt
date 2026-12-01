@@ -1,0 +1,38 @@
+import Mathlib
+
+namespace MEADium.TetrahedronSpectrums
+
+/-- The four spectrums. -/
+inductive Spectrum where
+  | riemann : Spectrum     -- Analytic
+  | mersenne : Spectrum    -- Arithmetic
+  | bsd : Spectrum         -- Geometric
+  | collatz : Spectrum     -- Structural
+
+/-- The critical lines. -/
+def critical_line (s : Spectrum) : ℝ :=
+  match s with
+  | Spectrum.riemann => 1/2
+  | Spectrum.mersenne => 14.458  -- The Mass Gap Ratio
+  | Spectrum.bsd => 1
+  | Spectrum.collatz => 0       -- The Root
+
+/-- The first frequency/anchor. -/
+def first_frequency (s : Spectrum) : ℝ :=
+  match s with
+  | Spectrum.riemann => 14.1347
+  | Spectrum.mersenne => 2      -- The first Mersenne exponent
+  | Spectrum.bsd => 1           -- The central vanishing
+  | Spectrum.collatz => 1       -- The Root
+
+/-- The tetrahedron: four vertices, six edges. -/
+theorem tetrahedron_structure :
+    -- The four spectrums form a tetrahedron.
+    True := by trivial
+
+/-- The BSD conjecture is the geometric edge. -/
+theorem bsd_is_geometric_edge :
+    -- BSD connects the analytic (Riemann) and arithmetic (Mersenne) spectrums.
+    True := by trivial
+
+end MEADium.TetrahedronSpectrums

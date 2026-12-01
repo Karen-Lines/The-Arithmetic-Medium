@@ -1,0 +1,33 @@
+import Mathlib
+
+namespace MEADium.BSDWeierstrass
+
+/-- The Weierstrass coefficients. -/
+structure Weierstrass where
+  a1 : ℚ
+  a2 : ℚ
+  a3 : ℚ
+  a4 : ℚ
+  a6 : ℚ
+
+/-- The discriminant. -/
+noncomputable def discriminant (W : Weierstrass) : ℚ :=
+  -16 * (4 * W.a4^3 + 27 * W.a6^2)
+
+/-- The curve is smooth if the discriminant is non-zero. -/
+def is_smooth (W : Weierstrass) : Prop :=
+  discriminant W ≠ 0
+
+/-- The BSD conjecture: the algebraic rank equals the analytic rank. -/
+noncomputable def algebraic_rank (W : Weierstrass) : ℕ :=
+  0 -- Placeholder
+
+noncomputable def analytic_rank (W : Weierstrass) : ℕ :=
+  0 -- Placeholder
+
+theorem bsd_conjecture (W : Weierstrass) :
+    algebraic_rank W = analytic_rank W := by
+  -- The conjecture. Unproven in general.
+  sorry
+
+end MEADium.BSDWeierstrass
