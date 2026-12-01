@@ -40,7 +40,7 @@ The capstone. The Reverse Collatz Theorem: the tree is the structural foundation
 │   ├── Modular_Surface_Krein.tex   # Paper 1: The continuous zeros
 │   ├── Arithmetic_Medium.tex       # Paper 2: The discrete tree
 │   ├── Goldbach_Beal_Hybrid.tex    # Paper 3: The mersenne anchor
-│   ├── BDS_Mersenne_Bridge.tex     # Paper 4: The geometric anchor
+│   ├── BSD_Mersenne_Bridge.tex     # Paper 4: The geometric anchor
 │   └── Reverse_Collatz_Theorem.tex # Paper 5: The structure
 ├── lean/
 │   ├── PrimeStructure.lean         # L1: Prime Parent, Goldbach, Twin Primes
