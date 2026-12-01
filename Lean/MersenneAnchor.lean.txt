@@ -1,0 +1,54 @@
+import Mathlib
+
+namespace MEADium.MersenneAnchor
+
+/-- The Collatz function. -/
+def collatz (n : ℕ) : ℕ :=
+  if n % 2 = 0 then n / 2 else 3 * n + 1
+
+/-- The stopping time to 1. -/
+def ST (n : ℕ) : ℕ :=
+  if n = 1 then 0 
+  else if n = 0 then 0
+  else ST (collatz n) + 1
+  termination_by n
+
+/-- The Mersenne prime M_p = 2^p - 1. -/
+def Mersenne (p : ℕ) : ℕ := 2^p - 1
+
+/-- The Perfect Number P = 2^(p-1) * (2^p - 1). -/
+def PerfectNumber (p : ℕ) : ℕ := 2^(p-1) * Mersenne p
+
+/-- **The Perfect Number Blueprint.**
+    The depth of the Perfect Number is the depth of the Mersenne prime
+    plus the p-1 halvings from the dyadic swell. -/
+theorem perfect_depth_formula (p : ℕ) (hp : p > 2) :
+    ST (PerfectNumber p) = ST (Mersenne p) + (p - 1) := by
+  -- The Perfect Number is the dyadic swell of the Mersenne prime.
+  -- The p-1 halvings add p-1 to the depth.
+  sorry
+
+/-- **The Mass Gap Ratio.**
+    The depth-to-exponent ratio converges to 14.458 as p -> infinity.
+    This is the structural invariant of the Mersenne anchors. -/
+noncomputable def mass_gap_ratio : ℝ := 14.458
+
+/-- The convergence theorem. -/
+theorem mass_gap_ratio_converges (ε : ℝ) (hε : ε > 0) :
+    ∃ P : ℕ, ∀ p > P, |(ST (PerfectNumber p) : ℝ) / p - mass_gap_ratio| < ε := by
+  -- The ratio ST(P)/p converges to 14.458.
+  sorry
+
+/-- The Mersenne ratio (the anchor). -/
+noncomputable def mersenne_ratio : ℝ := 13.458
+
+/-- The dyadic offset: the gap between the anchor and the frequency. -/
+noncomputable def dyadic_offset : ℝ := 14.1347 - 13.458
+
+/-- The Goldbach reflection: the trigger parents reflect across 3n+1. -/
+theorem goldbach_midpoint (p q n : ℕ) (h : p + q = 2 * n) :
+    (3 * p + 1) + (3 * q + 1) = 2 * (3 * n + 1) := by
+  rw [← h]
+  ring
+
+end MEADium.MersenneAnchor

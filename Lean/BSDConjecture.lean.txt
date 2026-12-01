@@ -1,0 +1,50 @@
+import Mathlib
+
+namespace MEADium.BSDConjecture
+
+/-- The Weierstrass coefficients for an elliptic curve over Q.
+    The general form is y^2 + a1*x*y + a3*y = x^3 + a2*x^2 + a4*x + a6. -/
+structure Weierstrass where
+  a1 : ℚ
+  a2 : ℚ
+  a3 : ℚ
+  a4 : ℚ
+  a6 : ℚ
+
+/-- The discriminant of the Weierstrass equation. -/
+noncomputable def discriminant (W : Weierstrass) : ℚ :=
+  -16 * (4 * W.a4^3 + 27 * W.a6^2)
+
+/-- The curve is smooth (non-singular) iff its discriminant is non-zero. -/
+def is_smooth (W : Weierstrass) : Prop :=
+  discriminant W ≠ 0
+
+/-- The conductor N of the curve.
+    (Placeholder: the exact computation requires Tate's algorithm.) -/
+noncomputable def conductor (W : Weierstrass) : ℕ :=
+  0
+
+/-- The algebraic rank of E(Q): the number of independent generators
+    of the Mordell-Weil group. (Placeholder for the exact computation.) -/
+noncomputable def algebraic_rank (W : Weierstrass) : ℕ :=
+  0
+
+/-- The analytic rank of E: the order of vanishing of the L-function
+    L(E, s) at the critical point s = 1. (Placeholder.) -/
+noncomputable def analytic_rank (W : Weierstrass) : ℕ :=
+  0
+
+/-- **The BSD Conjecture.**
+    The algebraic rank equals the analytic rank.
+    This is open in general. We state it as an axiom for the paper. -/
+axiom bsd_conjecture (W : Weierstrass) :
+    algebraic_rank W = analytic_rank W
+
+/-- The critical line for the BSD L-function (weight 2 is at s = 1). -/
+def critical_line_BSD : ℂ := 1
+
+/-- The central vanishing at s = 1 (the analytical rank). -/
+noncomputable def central_vanishing (W : Weierstrass) : ℕ :=
+  analytic_rank W
+
+end MEADium.BSDConjecture
