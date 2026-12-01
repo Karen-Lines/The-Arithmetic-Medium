@@ -29,6 +29,7 @@ The structural parallel between the Birch and Swinnerton-Dyer conjecture and the
 ### Paper 5: The Reverse Collatz Theorem
 *`papers/The_Reverse_Collatz_Theorem.tex`*
 The capstone. The Reverse Collatz Theorem: the tree is the structural foundation of the seven vertices (Riemann, Mersenne, BSD, Erdős, Yang-Mills, Hodge, Reverse Collatz). The theorem is the culmination of the Arithmetic Medium.
+
 ---
 
 ## 🗂️ Repository Structure
