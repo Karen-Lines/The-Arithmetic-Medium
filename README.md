@@ -8,7 +8,7 @@ The work is presented through five standalone papers (L1/L2 partitioned for peer
 
 ---
 
-## 📚 The Five Papers
+## 📚 The Five Papers + Two
 
 ### Paper 1: The Modular Surface and the Krein Space
 *`papers/Modular_Surface_Krein.tex`*
