@@ -53,13 +53,15 @@ The duality between the ABC conjecture, the Beal conjecture, and the sequence of
 
 ## 🗂️ Repository Structure
 
-    
+    .
     ├── papers/
     │   ├── Modular_Surface_Krein.tex       # Paper 1: The continuous zeros
     │   ├── Arithmetic_Medium.tex           # Paper 2: The discrete tree
     │   ├── Goldbach_Beal_Hybrid.tex        # Paper 3: The Mersenne anchor
     │   ├── The_BSD_Mersenne_Bridge.tex     # Paper 4: The geometric anchor
-    │   └── The_Reverse_Collatz_Theorem.tex # Paper 5: The structure
+    │   ├── The_Reverse_Collatz_Theorem     # Paper 5: The Structure
+    │   ├── The_Mersenne_Ladder.tex         # Paper 6: The Modular Sub-Addresses
+    │   └── The_Radical_Spectrum.tex        # Paper 7: ABC, Beal, Mersenne Duality
     ├── lean/
     │   ├── PrimeStructure.lean             # L1: Prime Parent, Goldbach, Twin Primes
     │   ├── HexagonalLemma.lean             # L1: Beal Shadow, +3 offset
