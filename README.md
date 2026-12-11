@@ -30,6 +30,14 @@ The structural parallel between the Birch and Swinnerton-Dyer conjecture and the
 *`papers/The_Reverse_Collatz_Theorem.tex`*
 The capstone. The Reverse Collatz Theorem: the tree is the structural foundation of the seven vertices (Riemann, Mersenne, BSD, Erdős, Yang-Mills, Hodge, Reverse Collatz). The theorem is the culmination of the Arithmetic Medium.
 
+### Paper 6: The Mersenne Ladder
+*`papers/The_Mersenne_Ladder.tex`*
+A structural hypothesis for the modular sub-addresses of the Mersenne primes.
+
+### Paper 7: The Radical Spectrum
+*`papers/The_radical_Spectrum.tex`*
+The duality between the ABC conjecture, the Beal conjecture, and the sequence of Mersenne primes.
+
 ---
 
 ## 🔬 Core Discoveries (The Medium)
@@ -45,7 +53,7 @@ The capstone. The Reverse Collatz Theorem: the tree is the structural foundation
 
 ## 🗂️ Repository Structure
 
-    .
+    
     ├── papers/
     │   ├── Modular_Surface_Krein.tex       # Paper 1: The continuous zeros
     │   ├── Arithmetic_Medium.tex           # Paper 2: The discrete tree
