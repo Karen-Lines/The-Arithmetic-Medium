@@ -8,7 +8,7 @@ The work is presented through five standalone papers (L1/L2 partitioned for peer
 
 ---
 
-## 📚 The Five Papers + Two
+## 📚 The Five Papers + Three
 
 ### Paper 1: The Modular Surface and the Krein Space
 *`papers/Modular_Surface_Krein.tex`*
@@ -38,6 +38,11 @@ A structural hypothesis for the modular sub-addresses of the Mersenne primes.
 *`papers/The_radical_Spectrum.tex`*
 The duality between the ABC conjecture, the Beal conjecture, and the sequence of Mersenne primes.
 
+### Paper 8: The Area of the Pythagorean Triangle as the Structural Denominator of the basel Problem. 
+*`papers/Area_Pythagorean_Triangle_and-Basel.tex`*
+The structural identity between the Basel problem, ζ(2) = π2/6, and the geometry
+of the primitive Pythagorean triple (3,4,5).
+
 ---
 
 ## 🔬 Core Discoveries (The Medium)
@@ -59,9 +64,10 @@ The duality between the ABC conjecture, the Beal conjecture, and the sequence of
     │   ├── Arithmetic_Medium.tex           # Paper 2: The discrete tree
     │   ├── Goldbach_Beal_Hybrid.tex        # Paper 3: The Mersenne anchor
     │   ├── The_BSD_Mersenne_Bridge.tex     # Paper 4: The geometric anchor
-    │   ├── The_Reverse_Collatz_Theorem     # Paper 5: The Structure
+    │   ├── The_Reverse_Collatz_Theorem.tex # Paper 5: The Structure
     │   ├── The_Mersenne_Ladder.tex         # Paper 6: The Modular Sub-Addresses
-    │   └── The_Radical_Spectrum.tex        # Paper 7: ABC, Beal, Mersenne Duality
+    │   ├── The_Radical_Spectrum.tex        # Paper 7: ABC, Beal, Mersenne Duality 
+    │   └── Area_Pythgorean_Triangle.tex    # Paper 8: 
     ├── lean/
     │   ├── PrimeStructure.lean             # L1: Prime Parent, Goldbach, Twin Primes
     │   ├── HexagonalLemma.lean             # L1: Beal Shadow, +3 offset
