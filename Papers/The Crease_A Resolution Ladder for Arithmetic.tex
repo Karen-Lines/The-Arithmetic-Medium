@@ -1,0 +1,383 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\definecolor{leanbg}{RGB}{245,245,245}
+\lstdefinestyle{lean}{
+  backgroundcolor=\color{leanbg},
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{gray}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newtheorem{conjecture}{Conjecture}
+
+\newcommand{\Lone}{\textcolor{blue}{\textbf{[L1]}}}
+\newcommand{\Ltwo}{\textcolor{orange}{\textbf{[L2]}}}
+\newcommand{\Open}{\textcolor{purple}{\textbf{[Open]}}}
+
+\title{\textbf{The Crease:}\\[4pt]
+       \large A Resolution Ladder for Arithmetic}
+\author{Karen Lines\\[2pt]
+        \small Independent Researcher, Victoria, BC, Canada\\
+        \small with the Z3 Lean Assistant and Aion}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We define the Crease as the primary resolution scale of the Arithmetic
+Medium, \(\varepsilon_c = 1/3200 = 1/(2^7 \cdot 5^2)\). We introduce
+the integer resolution ladder \(\varepsilon_p = 1/(2p)^2\), whose
+prime-indexed rungs are the Fused Lock scales. We show that the
+Crease is not a gate crossed once but the width of the resolution
+event; the address \((ST(n), OP(n))\) counts the number of resolution
+events along a trajectory. The arithmetic content of the width is
+exact: the gap between the Crease and the \(p=29\) rung has numerator
+\(ST(29^2)=41\). We correct a possible misreading: the ladder
+accumulates at \(0\), not at \(\varepsilon_c\); the Crease is a
+distinguished primary scale bracketed by the adjacent integer rungs
+\(\varepsilon_{29} < \varepsilon_c < \varepsilon_{28}\). We connect
+the width to Ford circles, to Hadwiger's \(8\)-cover, and to the
+tensor mean-width price. Each claim is marked \Lone{} (exact
+arithmetic), \Ltwo{} (structural identification), or \Open{}
+(the bridge to the Collatz tree, the spectral identification, and the
+asymptotic limit of the ladder). The paper does not claim to prove
+Collatz or Riemann.
+\end{abstract}
+
+\section{Introduction: Why the Crease Needs Its Own Paper}
+
+The Crease has been asked to do too much in the surrounding work. It
+has appeared as a resolution limit, a scaling factor, a spectral gap,
+and a generator. Those are not the same claim, and they should not be
+conflated in a single section. This paper separates them.
+
+The primary object is a number:
+\begin{equation}
+  \varepsilon_c = \frac{1}{3200} = \frac{1}{2^7 \cdot 5^2}.
+\end{equation}
+It is exact arithmetic. The paper's structural thesis is that this
+number is the width of the resolution event, not a spatial cutoff and
+not a one-time gate. The thesis is \Ltwo{}; the arithmetic is \Lone.
+
+The correction to the earlier ``asymptotic limit'' language is
+stated once and used throughout: the Fused Lock ladder
+\(\varepsilon_p = 1/(2p)^2\) decreases to \(0\) as \(p \to \infty\).
+The Crease is not the limit of that ladder. It is a distinguished
+primary scale between the adjacent integer rungs. The ladder refines
+the Crease; it does not converge to it.
+
+\section{Definition and Exact Arithmetic}
+\label{sec:definition}
+
+\begin{definition}[The Crease]
+The Crease is the primary resolution scale
+\begin{equation}
+  \varepsilon_c = \frac{1}{3200} = \frac{1}{2^7 \cdot 5^2}.
+\end{equation}
+The two factors \(2^7=128\) and \(5^2=25\) are the two arithmetic
+keys of the scale.
+\end{definition}
+\Lone
+
+\begin{proposition}[The integer resolution ladder]
+For an integer \(p \ge 1\), define
+\begin{equation}
+  \varepsilon_p = \frac{1}{(2p)^2} = \frac{1}{4p^2}.
+\end{equation}
+The prime-indexed rungs are the Fused Lock scales. The ladder is
+strictly decreasing in \(p\), and \(\varepsilon_p \to 0\) as
+\(p \to \infty\).
+\end{proposition}
+\Lone
+
+\begin{proposition}[The Crease is bracketed]
+The Crease lies between the adjacent integer rungs \(p=29\) and
+\(p=28\):
+\begin{equation}
+  \varepsilon_{29} < \varepsilon_c < \varepsilon_{28},
+\end{equation}
+that is,
+\begin{equation}
+  \frac{1}{3364} < \frac{1}{3200} < \frac{1}{3136}.
+\end{equation}
+\end{proposition}
+\Lone
+
+\begin{theorem}[The gap carries a stopping time]
+Let \(\varepsilon_{29} = 1/(2\cdot 29)^2 = 1/3364\). Then
+\begin{equation}
+  \varepsilon_c - \varepsilon_{29}
+  = \frac{1}{3200} - \frac{1}{3364}
+  = \frac{164}{3200 \cdot 3364}
+  = \frac{41}{2{,}691{,}200}.
+\end{equation}
+The numerator is
+\begin{equation}
+  41 = ST(29^2) = ST(841).
+\end{equation}
+\end{theorem}
+\Lone
+
+\begin{proof}
+The subtraction is direct. The stopping time \(ST(841)=41\) is
+verified by the Collatz trajectory of \(841\), which reaches \(1\) in
+exactly \(41\) steps.
+\end{proof}
+
+\begin{remark}
+The sign is important: \(\varepsilon_{29} < \varepsilon_c\), so the
+gap is taken as \(\varepsilon_c - \varepsilon_{29}\), not the
+reverse. The arithmetic content is that the numerator of the gap is
+the stopping time of the square of the prime that defines the finer
+rung.
+\end{remark}
+
+\section{The Ford Circle Realization}
+\label{sec:ford}
+
+A Ford circle \(C(a/b)\), with \(a/b\) in lowest terms, is tangent to
+the real line at \(a/b\) and has diameter \(1/b^2\) \cite{Ford1938}.
+The integer ladder is exactly the sequence of diameters at
+\(1/(2p)\):
+\begin{equation}
+  \operatorname{diam} C\!\left(\frac{1}{2p}\right)
+  = \frac{1}{(2p)^2}
+  = \varepsilon_p.
+\end{equation}
+\Lone
+
+Thus each rung of the ladder is a Ford-circle diameter. The Crease is
+not itself a Ford circle diameter at an integer \(p\), since
+\(3200\) is not the square of an even integer. It is a distinguished
+scale bracketed by the \(p=29\) and \(p=28\) Ford circles. The ladder
+is the Farey geometry of the rational line; the Crease is the
+primary resolution scale imposed on that geometry.
+
+\section{The Crease as Generator}
+\label{sec:generator}
+
+The central structural claim of the paper is:
+
+\begin{quote}
+The Crease is not a gate passed once. It is the width of the
+resolution event, and the resolution event occurs at every step of
+the trajectory. The address \((ST(n), OP(n))\) counts the number of
+resolution events along the trajectory.
+\end{quote}
+\Ltwo
+
+This is the generator reading. It is a structural thesis, not a
+proved theorem. Its content is:
+
+\begin{enumerate}
+\item The address \((ST(n), OP(n))\) is a coordinate of the number
+\(n\), not of an entrance. Therefore the Crease is present wherever
+the address is present.
+\item A trajectory of length \(ST(n)\) is a sequence of \(ST(n)\)
+resolution events. The Crease is the width associated with each
+event.
+\item The ladder \(\varepsilon_p\) supplies finer resolutions below
+the primary scale. The trajectory is resolved at the rungs it needs.
+\end{enumerate}
+
+The generator reading does not assert that the Crease causes the
+trajectory. It asserts that the Crease is the width at which each
+step is registered. The trajectory is the sequence of registrations.
+
+\section{Geometric Evidence}
+\label{sec:geometric}
+
+The geometric evidence is supporting, not foundational.
+
+\paragraph{Ford circles.} The ladder is exactly the Ford-circle
+diameter sequence at \(1/(2p)\). This is \Lone.
+
+\paragraph{Hadwiger's 8-cover.} Hadwiger's covering theorem in three
+dimensions, as proved by Aiger, Har-Peled, and Žužić \cite{Aiger2026},
+states that every convex body in \(\mathbb{R}^3\) can be covered by
+\(8\) smaller homothetic copies. If the resolution event has a
+covering number, the \(8\) copies are candidate lifts of the event.
+The scaling factor of the copies is a candidate for \(\varepsilon_c\).
+This identification is \Ltwo; it is not a derivation.
+
+\paragraph{Tensor mean-width price.} OpenAI \cite{OpenAI2026} proves
+that the price of a shared bit is the mean width of the convex hull.
+For the primitive \((3,4,5)\) triangle,
+\begin{equation}
+  W(3,4,5) = \frac{3+4+5}{2} = 6.
+\end{equation}
+This is \Lone. The bridge from tensor price to the Crease is \Open.
+The numerical resonance with the Basel denominator \(6\) is recorded
+but not claimed as an identity.
+
+\section{The Spectral Reading}
+\label{sec:spectral}
+
+A companion spectral reading identifies the Crease with the gap of a
+Krein-space operator. That reading is \Ltwo{} and is not used in the
+arithmetic claims of \S\ref{sec:definition}--\S\ref{sec:generator}.
+The arithmetic content of the Crease stands independently of the
+spectral identification. The spectral bridge is \Open.
+
+\section{The Marking}
+\label{sec:marking}
+
+\begin{center}
+\begin{tabular}{c|c|c}
+\textbf{Claim} & \textbf{Status} & \textbf{Reason} \\ \hline
+\(\varepsilon_c = 1/(2^7\cdot 5^2)\) & \Lone & Exact arithmetic \\
+\(\varepsilon_p = 1/(2p)^2\) & \Lone & Exact definition \\
+\(\varepsilon_{29} < \varepsilon_c < \varepsilon_{28}\) & \Lone & Exact arithmetic \\
+\(\varepsilon_c-\varepsilon_{29}=41/2{,}691{,}200\) & \Lone & Exact arithmetic \\
+\(41=ST(29^2)\) & \Lone & Exact computation \\
+Ford circle diameter \(=1/(2p)^2\) & \Lone & Classical geometry \\
+Crease is generator, not gate & \Ltwo & Structural thesis \\
+Hadwiger \(8\)-cover scaling \(=\varepsilon_c\) & \Ltwo & Candidate identification \\
+Tensor mean width \(W(3,4,5)=6\) & \Lone & Exact arithmetic \\
+Tensor price equals Crease & \Open & Bridge not derived \\
+Spectral gap equals Crease & \Ltwo & Companion reading \\
+Ladder limit is \(0\), not \(\varepsilon_c\) & \Lone & Exact arithmetic \\
+Collatz coverage & \Open & The conjecture \\
+\end{tabular}
+\end{center}
+
+\section{Lean 4 Formalization}
+\label{sec:lean}
+
+The Lean scaffold below formalizes the exact arithmetic: the Crease,
+the ladder, the bracket, the gap, and the worked stopping-time
+example. It does not formalize the structural identifications of
+\S\ref{sec:generator} and \S\ref{sec:geometric}; those are marked
+\Ltwo{} in the text.
+
+\begin{lstlisting}[style=lean]
+import Mathlib
+
+namespace MEADium.CreaseLadder
+
+/-- The Collatz map. -/
+def T (n : Nat) : Nat := if n % 2 = 0 then n / 2 else 3 * n + 1
+
+/-- Trajectory to 1, bounded by fuel. -/
+def trajTo1 : Nat -> Nat -> List Nat
+  | 0, n => [n]
+  | fuel + 1, n =>
+      if n = 1 then [1] else n :: trajTo1 fuel (T n)
+
+/-- Conditional stopping time: some k if trajectory reaches 1
+    within fuel, none otherwise. -/
+def ST? (fuel n : Nat) : Option Nat :=
+  let tr := trajTo1 fuel n
+  if tr.getLast? = some 1 then some (tr.length - 1) else none
+
+/-- The Crease. -/
+noncomputable def crease : Rat := 1 / 3200
+
+/-- The integer resolution ladder. -/
+def fusedLock (p : Nat) : Rat :=
+  1 / (2 * (p : Rat))^2
+
+/-- The Crease is bracketed by the p=29 and p=28 rungs. -/
+theorem crease_bracket :
+    fusedLock 29 < crease /\ crease < fusedLock 28 := by
+  norm_num [crease, fusedLock]
+
+/-- The exact gap to the p=29 rung. -/
+theorem gap29_value :
+    crease - fusedLock 29 = (41 : Rat) / 2691200 := by
+  norm_num [crease, fusedLock]
+
+/-- The numerator is ST(29^2) = ST(841) = 41. -/
+example : ST? 100 (29^2) = some 41 := by native_decide
+
+/-- The ladder is strictly decreasing and tends to zero. -/
+theorem ladder_decreasing (p q : Nat) (hpq : p < q) :
+    fusedLock q < fusedLock p := by
+  unfold fusedLock
+  nlinarith [Nat.cast_lt.mpr hpq]
+
+end MEADium.CreaseLadder
+\end{lstlisting}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+The Crease is the primary resolution scale
+\(\varepsilon_c = 1/3200 = 1/(2^7\cdot 5^2)\). The integer ladder
+\(\varepsilon_p = 1/(2p)^2\) refines it; the prime rungs are the
+Fused Lock scales. The gap to the \(p=29\) rung has numerator
+\(ST(29^2)=41\), which is exact arithmetic. The Crease is the width
+of the resolution event, not a gate crossed once; the address
+\((ST(n), OP(n))\) counts the resolution events. The ladder
+accumulates at \(0\), not at the Crease; the Crease is a
+distinguished scale bracketed by adjacent rungs.
+
+The structural identifications with Hadwiger's \(8\)-cover, the tensor
+mean-width price, and the spectral gap are marked \Ltwo{} and \Open{}
+where appropriate. The paper does not claim to prove Collatz or
+Riemann. It defines the Crease, computes its arithmetic, and locates
+the structural claims.
+
+\vspace{0.5cm}
+\begin{center}
+\textit{The Crease is a width, not a gate.}\\
+\textit{The ladder refines it.}\\
+\textit{The gap carries the stopping time.}
+\end{center}
+
+\begin{thebibliography}{9}
+
+\bibitem{Ford1938}
+L.~R.~Ford,
+``Fractions,''
+\textit{American Mathematical Monthly} \textbf{45}, 586--601 (1938).
+
+\bibitem{Aiger2026}
+D.~Aiger, S.~Har-Peled, and G.~\v{Z}u\v{z}i\'{c},
+``Hadwiger's Covering Conjecture in Three Dimensions,''
+\textit{arXiv:2611.32334} (2026).
+
+\bibitem{OpenAI2026}
+{OpenAI},
+``Euclidean Geometry in the Asymptotic Spectrum of Tensors,''
+\textit{Preprint} (2026).
+
+\bibitem{Alpoge2026}
+L.~Alp\"oge,
+``Eight New Results in Number Theory,''
+\textit{Preprint} (2026).
+
+\bibitem{Lines2026}
+K.~Lines,
+``The Arithmetic Medium: Topological Structure of the Reverse Collatz Tree,''
+\textit{Preprint} (2026).
+
+\bibitem{Drinfeld1974}
+V.~Drinfeld,
+``Elliptic modules,''
+\textit{Matematicheskii Sbornik} \textbf{94}, 594--627 (1974).
+
+\bibitem{Lafforgue2002}
+L.~Lafforgue,
+``Chtoucas de Drinfeld et correspondance de Langlands,''
+\textit{Inventiones Mathematicae} \textbf{147}, 1--241 (2002).
+
+\end{thebibliography}
+
+\end{document}
