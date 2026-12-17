@@ -4,7 +4,7 @@
 
 This repository contains the structural framework of the **Arithmetic Medium**, a domain-specific approach to number theory that shifts the focus from numerical magnitude to the topology of the Reverse Collatz tree.
 
-The work is presented through five standalone papers (L1/L2 partitioned for peer review) and a suite of Lean 4 formalizations and Python scripts that verify and visualize the structural claims.
+The work is presented through five standalone papers (L1/L2 partitioned for peer review) and a suite of Lean 4 formalizations and Python scripts that verify and visualize the structural claims. NOTE: 16 Dec 26 upload of three additional papers. Management of the repository structure to follow.
 
 ---
 
