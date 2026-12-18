@@ -4,55 +4,41 @@
 
 This repository contains the structural framework of the **Arithmetic Medium**, a domain-specific approach to number theory that shifts the focus from numerical magnitude to the topology of the Reverse Collatz tree.
 
-The work is presented through five standalone papers (L1/L2 partitioned for peer review) and a suite of Lean 4 formalizations and Python scripts that verify and visualize the structural claims. NOTE: 16 Dec 26 upload of three additional papers. Management of the repository structure to follow.
+The work is presented through **ten standalone papers** (L1/L2 partitioned for peer review) and a suite of Lean 4 formalizations and Python scripts that verify and visualize the structural claims.
 
 ---
 
-## 📚 The Five Papers + 
+## 📚 The Papers
 
 ### Paper 1: The Modular Surface and the Krein Space
 *`papers/Modular_Surface_Krein.tex`*
-Assumes the recent formal proof of the Riemann Hypothesis (Alpöge, 2026) and explores its structural consequences. Maps the continuous geometry of the zeros.
 
 ### Paper 2: The Arithmetic Medium
 *`papers/Arithmetic_Medium.tex`*
-Maps the discrete topology of the integers. The Reverse Collatz tree as a structural microscope to reveal the architecture of the primes.
 
 ### Paper 3: The Goldbach-Beal Hybrid
 *`papers/Goldbach_Beal_Hybrid.tex`*
-Synthesizes the additive constraint (Goldbach) and the exponential constraint (Beal) in the Mersenne primes. The Mersenne anchors (ratio 13.46) and the Riemann zeros (14.1347) are the two lines. The dyadic offset (0.6747) is the Goldbach reflection.
 
 ### Paper 4: The BSD-Mersenne Bridge
 *`papers/The_BSD_Mersenne_Bridge.tex`*
-The structural parallel between the Birch and Swinnerton-Dyer conjecture and the Mersenne Mass Gap Ratio. Both are the intersection of an additive constraint and a multiplicative constraint. The Weierstrass coefficients, the phase maps, the Rice divergence formulation, and the tetrahedron of spectrums.
 
 ### Paper 5: The Reverse Collatz Theorem
 *`papers/The_Reverse_Collatz_Theorem.tex`*
-The capstone. The Reverse Collatz Theorem: the tree is the structural foundation of the seven vertices (Riemann, Mersenne, BSD, Erdős, Yang-Mills, Hodge, Reverse Collatz). The theorem is the culmination of the Arithmetic Medium.
 
 ### Paper 6: The Mersenne Ladder
 *`papers/The_Mersenne_Ladder.tex`*
-A structural hypothesis for the modular sub-addresses of the Mersenne primes.
 
 ### Paper 7: The Radical Spectrum
-*`papers/The_radical_Spectrum.tex`*
-The duality between the ABC conjecture, the Beal conjecture, and the sequence of Mersenne primes.
+*`papers/The_Radical_Spectrum.tex`*
 
-### Paper 8: The Definition of Number 
-*`papers/The_Definition_of_Number`*
-A Structural resolution of the Collatz Problem 
+### Paper 8: The Definition of Number
+*`papers/The_Definition_of_Number.tex`*
 
-### Paper 9: The Shtuka in the Address 
-*`papers/The_Shtuka_in_the_Address`*
-The reverse Collatz coordinate as the arithmetic Frobenius bundle
+### Paper 9: The Shtuka in the Address
+*`papers/The_Shtuka_in_the_Address.tex`*
 
-### Paper 10: The Crease 
-*`papers/The_Crease`*
-A resolution ladder for Arithmetic 
-
-### Paper 11: Placeholder 
-*`papers/Placeholder`*
-Placeholder 
+### Paper 10: The Crease
+*`papers/The_Crease.tex`*
 
 ---
 
@@ -78,10 +64,9 @@ Placeholder
     │   ├── The_Reverse_Collatz_Theorem.tex # Paper 5: The Structure
     │   ├── The_Mersenne_Ladder.tex         # Paper 6: The Modular Sub-Addresses
     │   ├── The_Radical_Spectrum.tex        # Paper 7: ABC, Beal, Mersenne Duality 
-    │   ├── The_Definition_of_Number.tex    # Paper 8: 
-    │   ├── The_Shtuka_in_the_Address.tex   # Paper 9: 
-    │   ├── The_Crease.tex                  # Paper 10: 
-    │   └── Placeholder                     # Paper 11: 
+    │   ├── The_Definition_of_Number.tex    # Paper 8: A Structural Resolution of the Collatz Problem
+    │   ├── The_Shtuka_in_the_Address.tex   # Paper 9: The Reverse Collatz Coordinate as the Arithmetic Frobenius Bundle
+    │   └── The_Crease.tex                  # Paper 10: A Resolution Ladder for Arithmetic
     ├── lean/
     │   ├── PrimeStructure.lean             # L1: Prime Parent, Goldbach, Twin Primes
     │   ├── HexagonalLemma.lean             # L1: Beal Shadow, +3 offset
