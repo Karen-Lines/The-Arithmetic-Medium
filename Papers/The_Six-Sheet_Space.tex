@@ -10,282 +10,371 @@
 \newtheorem{corollary}{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
 \theoremstyle{remark}
 \newtheorem{remark}{Remark}
 
+\newcommand{\Lone}{\textsf{[L1]}}
+\newcommand{\Ltwo}{\textsf{[L2]}}
+\newcommand{\Open}{\textsf{[Open]}}
+
 \title{\textbf{The Six-Sheet Space:}\\[4pt]
-       \large The Discrete Base of the Tensor Probe}
+       \large Residues Modulo 6 and the Branching of the Reverse Collatz Tree}
 \author{Karen Lines\\[2pt]
-        \small Independent Researcher, Victoria, BC, Canada\\
-        \small with the Z3 Lean Assistant and Aion}
-\date{16 December 2026}
+        \small Independent Researcher, Victoria, BC, Canada}
+\date{Draft, December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We construct the six-sheet space: the residue classes modulo 6 equipped with the doubling and trigger operators. This space is the discrete base of the tensor pricing framework (OpenAI, 2026). The trigger fires only from sheet 4. The Frobenius (the composition \(T \circ D\)) fires from sheets 2 and 5, because the doubling map modulo 6 is 2-to-1. The six slopes \(\varepsilon_p^{(k)} = 1/(2p+k)^2\) bracket the Crease \(\varepsilon_c = 1/3200\) at \(p=29\) and \(p=28\). The tensor price is the mean width of the convex hull. The six-sheet space is the arena for the tensor probe. This paper does not claim a proof of Collatz. It constructs the space and locates the questions on it.
+We study the reverse Collatz tree through the residue classes modulo~6, the
+\emph{six sheets}. Doubling acts on the sheets as a two-to-one map onto the
+even sheets $\{0,2,4\}$. The trigger $m \mapsto (m-1)/3$ fires only from
+sheet~4 and always lands on an odd sheet, but which odd sheet it reaches is
+not determined modulo~6: it is determined modulo~18. From this we derive an
+exact branching rule. An odd node divisible by~3 has no trigger children. Every
+other odd node has infinitely many, obtained from every second doubling, and
+they form a ladder $c \mapsto 4c+1$. On the odd sheets the ladder acts as
+the cycle $1 \to 5 \to 3 \to 1$, so exactly one child in every three is a
+dead end. Every statement is exact arithmetic, checked by computation and
+formalized in Lean~4. We do not claim a proof of the Collatz conjecture, and
+we explain why residue information of this kind cannot by itself settle it.
 \end{abstract}
 
-\section{Introduction: The Space and the Tensor Probe}
+\section{Introduction}
 
-The tensor pricing framework of OpenAI (2026) assigns a price to each tensor placed at sites in a Hilbert space. The price is the mean width of the convex hull of the sites, multiplied by the logarithm of the spectral point. The framework operates on a continuous Hilbert space. This paper constructs the discrete base on which it operates.
+The reverse Collatz tree \cite{Lines2026} is generated from~$1$ by two moves:
+\begin{itemize}
+  \item \textbf{Double:} $n \mapsto 2n$.
+  \item \textbf{Trigger:} $m \mapsto (m-1)/3$, allowed if and only if
+        $m \equiv 4 \pmod 6$ (the Parity Gate) and $m > 4$ (the Eddy Guard).
+\end{itemize}
+The Collatz conjecture is equivalent to the statement that every positive
+integer appears in this tree. The tree grows only through triggers, so the
+first question about its shape is local. \emph{Which nodes can trigger, and
+where do their children land?}
 
-The discrete base is the six-sheet space: the residue classes modulo 6 with the doubling and trigger operators. The six sheets are the six residue classes. The doubling map modulo 6 is 2-to-1. The trigger fires only from sheet 4. The Frobenius is the composition \(T \circ D\).
+This paper answers that question modulo~6. The answer is classical in
+substance: it is well known that multiples of~3 have no odd predecessors
+\cite{Lagarias1985,Wirsching1998}. Our aim is to present it in the language
+of the Arithmetic Medium, with complete proofs and a formalization, as a
+solid base for later counting arguments. Each claim is marked \Lone{} (exact
+arithmetic) or \Ltwo{} (structural interpretation).
 
-The paper has three goals:
-\begin{enumerate}
-    \item Construct the six-sheet space and compute the action table (L1).
-    \item Compute the Frobenius and the six slopes (L1).
-    \item Identify the space as the discrete base of the tensor probe (L2).
-\end{enumerate}
+\section{The six sheets and doubling \Lone}
 
-\section{The Six-Sheet Space (L1)}
-
-\begin{definition}[The Six-Sheet Space]
-Let \(S = \{0, 1, 2, 3, 4, 5\}\) be the residue classes modulo 6. The six-sheet space is \(S\) equipped with two operators:
-\begin{align*}
-D(k) &= 2k \bmod 6 \quad \text{(doubling)}, \\
-T(k) &= \frac{k-1}{3} \quad \text{(trigger, when defined)}.
-\end{align*}
+\begin{definition}
+The \emph{sheet} of a positive integer $n$ is its residue $n \bmod 6 \in
+\{0,1,2,3,4,5\}$. Doubling induces the map $D(k) = 2k \bmod 6$ on sheets.
 \end{definition}
 
-\begin{theorem}[The Action Table]
-The doubling and trigger operators act on the six sheets as follows:
-\begin{center}
-\begin{tabular}{c|c|c}
-\textbf{Sheet \(k\)} & \textbf{Doubling \(D(k)\)} & \textbf{Trigger \(T(k)\)} \\
-\hline
-0 & 0 & --- \\
-1 & 2 & --- \\
-2 & 4 & --- \\
-3 & 0 & --- \\
-4 & 2 & 1 \\
-5 & 4 & ---
-\end{tabular}
-\end{center}
-The trigger is defined only from sheet 4, and it maps to sheet 1.
-\end{theorem}
-
-\begin{proof}
-The doubling maps \(k \mapsto 2k \bmod 6\). The trigger is defined only when the integer \(n \equiv 4 \pmod 6\) (the Parity Gate). In that case \((n-1)/3\) is odd, and its residue class is 1. No other sheet is compatible with the trigger.
-\end{proof}
-
-\section{The Frobenius (L1)}
-
-\begin{definition}[The Frobenius]
-The Frobenius is the composition \(\operatorname{Frob} = T \circ D\), defined where \(D(k) = 4\) (because \(T\) is defined only on sheet 4).
-\end{definition}
-
-\begin{theorem}[Two Preimages]
-The Frobenius fires from exactly two sheets:
+\begin{proposition}[Doubling is two-to-one]\label{prop:double}
+$D$ maps $\{0,\dots,5\}$ onto $\{0,2,4\}$, with fibres
 \[
-\operatorname{Frob}(2) = T(D(2)) = T(4) = 1, \quad \operatorname{Frob}(5) = T(D(5)) = T(4) = 1.
+D^{-1}(0) = \{0,3\}, \qquad D^{-1}(2) = \{1,4\}, \qquad D^{-1}(4) = \{2,5\}.
 \]
-No other sheet has the Frobenius defined.
-\end{theorem}
+In each fibre the two sheets differ by~3.
+\end{proposition}
 
 \begin{proof}
-\(D(2) = 4\) and \(D(5) = 10 \equiv 4 \pmod 6\). Both map to the unique trigger sheet 4, which then maps to sheet 1. \(D(0) = 0\), \(D(1) = 2\), \(D(3) = 0\), \(D(4) = 2\): none of these land on 4.
+$2(k+3) = 2k + 6 \equiv 2k \pmod 6$, and the six values $2k \bmod 6$ are
+$0,2,4,0,2,4$.
 \end{proof}
 
-\begin{remark}[The Kernel]
-The doubling map on \(\mathbb{Z}/6\mathbb{Z}\) has kernel of size 2 (generated by 3, since \(2 \cdot 3 = 0 \bmod 6\)), so it is 2-to-1. The Frobenius inherits this kernel. The six-sheet space is therefore not a Galois cover: it has two sheets mapping to the same sheet.
-\end{remark}
+\section{The trigger needs eighteen sheets \Lone}
 
-\begin{remark}[The Ladder]
-The Frobenius generates the sequence
-\[ 2 \mapsto 5 \mapsto 21 \mapsto 85 \mapsto 341 \mapsto \cdots, \]
-with recurrence \(n \mapsto 4n + 1\) for \(n \ge 5\), base step \(2 \mapsto 5\), and closed form \(a_k = (4^k - 1)/3\) for \(k \ge 2\). The number 341 is the first trunk exit. It is the Frobenius after four applications.
-\end{remark}
-
-\section{The Six Slopes (L1)}
-
-The Crease ladder is
-\[ \varepsilon_p = \frac{1}{(2p)^2}, \quad p \ge 1. \]
-The ladder is strictly decreasing in \(p\), and \(\varepsilon_p \to 0\) as \(p \to \infty\). The Crease \(\varepsilon_c = 1/3200\) is bracketed by the adjacent rungs:
-\[ \varepsilon_{29} < \varepsilon_c < \varepsilon_{28}, \]
-that is,
-\[ \frac{1}{3364} < \frac{1}{3200} < \frac{1}{3136}. \]
-
-Restricted to the six sheets, the slopes are
-\[ \varepsilon_p^{(k)} = \frac{1}{(2p + k)^2}, \quad k = 0, \dots, 5. \]
-This is a six-parameter family indexed by the sheet label. It is not a restriction of the base ladder; it is the natural extension to the residue classes. The base ladder is \(\varepsilon_p = 1/(2p)^2\).
-
-At \(p = 29\) (the primary rung), the six slopes are
-\[ \frac{1}{3364}, \frac{1}{3481}, \frac{1}{3600}, \frac{1}{3721}, \frac{1}{3844}, \frac{1}{3969}. \]
-The Crease \(\varepsilon_c = 1/3200\) lies between the sheet-0 rung at \(p = 29\) and the sheet-0 rung at \(p = 28\). It is the primary resolution.
-
-\begin{theorem}[The Slope Gap]
-The gap between the Crease and the \(p = 29\), sheet-0 rung is
-\[ \varepsilon_c - \varepsilon_{29}^{(0)} = \frac{1}{3200} - \frac{1}{3364} = \frac{41}{2,691,200}. \]
-The numerator \(41\) is \(ST(29^2) = ST(841) = 41\) under the Laboratory's unaccelerated convention (every step counted). Under the accelerated convention (odd steps only), \(ST(841) = 12\). Both are correct under their respective conventions. The arithmetic identity stands independently.
-\end{theorem}
+\begin{proposition}[The trigger lands on an odd sheet]\label{prop:odd}
+If $n \equiv 4 \pmod 6$, then $c = (n-1)/3$ is an odd integer, and $3c+1 = n$.
+\end{proposition}
 
 \begin{proof}
-The subtraction is direct: \(3364 - 3200 = 164 = 4 \cdot 41\), and \(3200 \cdot 3364 = 2,691,200\). The numerator 41 is arithmetically exact. Its identity with \(ST(841)\) is a structural observation under the unaccelerated convention.
+Write $n = 6j+4$. Then $(n-1)/3 = 2j+1$.
 \end{proof}
 
-\section{The Tensor Probe (L2)}
+The sheet of $c$ is \emph{not} determined by the sheet of $n$. For example,
+$10 \mapsto 3$, $16 \mapsto 5$ and $22 \mapsto 7 \equiv 1$, and all three of
+$10, 16, 22$ lie on sheet~4. The trigger is therefore not a map on the six
+sheets. It becomes one after a threefold refinement.
 
-The tensor pricing framework \cite{OpenAI2026} assigns to each tensor \(T\) a price:
-\[ H(T; x) = W(S) \log_2 F_S(T), \]
-where \(W(S)\) is the mean width of the convex hull of the sites \(S\), and \(F_S\) is the spectral point.
-
-The six-sheet space is the discrete base of this framework. The six sheets are the six residue classes modulo 6. The doubling and trigger operators act on the sheets. The Frobenius is two-to-one. The tensor price is the mean width of the convex hull of the sites.
-
-For the \((3,4,5)\) triangle, the mean width is \(6\). The six-sheet space is the discrete base on which the triangle sits. The tensor probe measures the price: the mean width is the price of the shared bit.
-
-The six slopes \(\varepsilon_p^{(k)} = 1/(2p+k)^2\) are the resolution limits of the tensor probe. The Crease \(\varepsilon_c = 1/3200\) is the boundary between the discrete base and the continuous bulk.
-
-\section{A Worked Example (L1)}
-
-Consider the mixed-exponent equation
-\[ 3^2 + 4^3 = 9 + 64 = 73 \neq 625 = 5^4. \]
-The values fail. But the residues and the depths align:
+\begin{proposition}[The trigger modulo 18]\label{prop:mod18}
+For $n \equiv 4 \pmod 6$, the sheet of $(n-1)/3$ is determined by $n \bmod 18$:
 \begin{center}
-\begin{tabular}{c|c|c|c}
-\textbf{Term} & \textbf{Value} & \textbf{Residue mod 6} & \textbf{Address (ST, OP)} \\
-\hline
-\(3^2\) & 9 & 3 & (19, 9) \\
-\(4^3\) & 64 & 4 & (6, 1) \\
-\(5^4\) & 625 & 1 & (25, 625)
+\begin{tabular}{ccc}
+\toprule
+$n \bmod 18$ & $(n-1)/3$ & sheet of $(n-1)/3$ \\
+\midrule
+4  & $6j+1$ & 1 \\
+10 & $6j+3$ & 3 \\
+16 & $6j+5$ & 5 \\
+\bottomrule
 \end{tabular}
 \end{center}
-The residues are 3, 4, 1. The trigger fires from sheet 4 (the term \(4^3 = 64\)), mapping to sheet 1. The depth 6 of \(4^3\) is the dyadic depth. The sum of the depths \(19 + 6 = 25\) equals the depth of \(5^4\).
+where $n = 18j + (n \bmod 18)$.
+\end{proposition}
 
-This is the exact arithmetic of the mixed-exponent depth alignment. It is not a Beal counterexample (the exponent 2 violates the hypothesis). It is a mixed-exponent observation, and the residues are the six-sheet coordinates.
+\begin{proof}
+$(18j+4-1)/3 = 6j+1$, $(18j+10-1)/3 = 6j+3$, and $(18j+16-1)/3 = 6j+5$.
+\end{proof}
 
-\section{The Marking}
+\begin{remark}
+This is the general pattern. To know $(n-1)/3$ modulo $M$, one must know $n$
+modulo $3M$. Each refinement of the residue picture of the reverse tree costs
+a factor of~3 in the modulus.
+\end{remark}
+
+\section{Dead ends and branching nodes \Lone}
+
+Every node of the tree has the form $2^k m$ with $m$ odd. Its trigger children
+come from the doublings $2^k m$ that land on sheet~4.
+
+\begin{theorem}[Branching rule]\label{thm:branch}
+Let $m$ be odd.
+\begin{enumerate}
+  \item If $3 \mid m$ (sheet~3), then $2^k m \not\equiv 4 \pmod 6$ for every
+        $k \ge 0$. So no node $2^k m$ has a trigger child.
+  \item If $m \equiv 1 \pmod 6$, then $2^k m \equiv 4 \pmod 6$ exactly when
+        $k$ is even and $k \ge 2$.
+  \item If $m \equiv 5 \pmod 6$, then $2^k m \equiv 4 \pmod 6$ exactly when
+        $k$ is odd.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) $3 \mid 2^k m$, but every integer $\equiv 4 \pmod 6$ is $\equiv 1 \pmod 3$.
+(2) and (3): on sheets, doubling from~1 runs $1 \to 2 \to 4 \to 2 \to 4 \to
+\cdots$, and doubling from~5 runs $5 \to 4 \to 2 \to 4 \to 2 \to \cdots$. In
+both cases $4 \cdot 4 = 16 \equiv 4$ and $2 \cdot 4 = 8 \equiv 2 \pmod 6$,
+so sheet~4 recurs exactly every second doubling.
+\end{proof}
+
+\begin{corollary}
+In the reverse tree, the doubling column $\{2^k m\}$ of an odd multiple
+of~3 is a dead end. All odd nodes on sheets 1 and 5 branch infinitely often.
+\end{corollary}
+
+\section{The ladder of children \Lone}
+
+\begin{theorem}[The ladder]\label{thm:ladder}
+Let $m$ be odd with $3 \nmid m$. Let $k_0$ be the least exponent with
+$2^{k_0} m \equiv 4 \pmod 6$ and $2^{k_0} m > 4$. Then the trigger children of
+the column $\{2^k m\}$ are
+\[
+c_j = \frac{2^{k_0 + 2j}\, m - 1}{3}, \qquad j = 0, 1, 2, \dots,
+\]
+and they satisfy
+\[
+c_{j+1} = 4c_j + 1, \qquad c_j = 4^j c_0 + \frac{4^j - 1}{3}.
+\]
+\end{theorem}
+
+\begin{proof}
+The list of children follows from Theorem~\ref{thm:branch}. If $3c_j + 1 = x$,
+then $3(4c_j+1) + 1 = 4x$, and $4 \cdot 2^{k_0+2j} m = 2^{k_0 + 2(j+1)} m$.
+The closed form follows by induction, since $4^{j+1} c_0 + 4\cdot\frac{4^j-1}{3}
++ 1 = 4^{j+1}c_0 + \frac{4^{j+1}-1}{3}$.
+\end{proof}
+
+\begin{example}[The trunk]
+For $m = 1$, the Eddy Guard removes $4 \mapsto 1$, so $k_0 = 4$ and
+\[
+c_j = \frac{4^{j+2} - 1}{3}: \qquad 5,\ 21,\ 85,\ 341,\ 1365,\ 5461,\ \dots
+\]
+These are exactly the odd numbers whose Collatz image $3c+1$ is a power of~4.
+\end{example}
+
+\section{The sheet cycle \Lone}
+
+\begin{theorem}[Sheet cycle of the ladder]\label{thm:cycle}
+On odd sheets, the ladder step $c \mapsto 4c+1$ acts as the $3$-cycle
+\[
+1 \;\to\; 5 \;\to\; 3 \;\to\; 1 \pmod 6.
+\]
+\end{theorem}
+
+\begin{proof}
+$4\cdot 1 + 1 = 5$, $4 \cdot 5 + 1 = 21 \equiv 3$, and
+$4 \cdot 3 + 1 = 13 \equiv 1 \pmod 6$.
+\end{proof}
+
+\begin{corollary}[One in three]\label{cor:third}
+Among any three consecutive children $c_j, c_{j+1}, c_{j+2}$ of a branching
+column, exactly one lies on sheet~3 and is a dead end. The other two lie on
+sheets 1 and 5 and branch again.
+\end{corollary}
+
+The sheet of the first child $c_0$ is fixed by $m \bmod 18$ (Proposition~\ref{prop:mod18}):
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$m \bmod 18$ & $k_0$ & $c_0$ & sheet of $c_0$ \\
+\midrule
+1  & 2 & $(4m-1)/3$ & 1 \\
+7  & 2 & $(4m-1)/3$ & 3 \\
+13 & 2 & $(4m-1)/3$ & 5 \\
+5  & 1 & $(2m-1)/3$ & 3 \\
+11 & 1 & $(2m-1)/3$ & 1 \\
+17 & 1 & $(2m-1)/3$ & 5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+This table holds for $m > 1$. For $m = 1$ the Eddy Guard shifts the start of
+the ladder to $c_0 = 5$.
+
+\begin{example}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+$m$ & children $c_0, c_1, \dots$ & sheets \\
+\midrule
+1 & $5, 21, 85, 341, 1365, 5461$ & $5, 3, 1, 5, 3, 1$ \\
+5 & $3, 13, 53, 213, 853, 3413$  & $3, 1, 5, 3, 1, 5$ \\
+7 & $9, 37, 149, 597, 2389, 9557$ & $3, 1, 5, 3, 1, 5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{example}
+
+\section{What this rung does and does not give}
+
+\paragraph{What it gives \Ltwo.} The six sheets describe the local branching
+of the reverse tree completely. Doubling moves a node through the even sheets.
+Sheet~4 is the only gate. Sheet~3 is the only dead end. Each branching column
+emits a ladder of children whose sheets cycle with period~3. This is the
+discrete base for any counting argument on the tree: of the children produced
+at each level, a definite fraction branch again.
+
+\paragraph{What it does not give \Open.} Residue information alone cannot
+decide whether every integer lies in the tree. Every statement above is a
+statement about residue classes. It is equally consistent with the conjecture
+being true and with the existence of a divergent orbit or another cycle,
+because neither of those would violate any congruence modulo $6$ or $18$.
+Progress from this base requires quantitative input: lower bounds on how many
+integers up to $x$ the tree reaches. Results of this type are known. For
+example, Krasikov and Lagarias showed that the number of integers up to $x$
+whose orbit reaches~1 is at least $x^{0.84}$ for large $x$
+\cite{KrasikovLagarias2003}, building on the density method of Applegate and
+Lagarias \cite{ApplegateLagarias1995}. These are the natural next rungs.
+
+\section{The marking}
 
 \begin{center}
 \begin{tabular}{lcl}
+\toprule
 \textbf{Claim} & \textbf{Status} & \textbf{Reason} \\
-\hline
-The six-sheet action table & [L1] & Exact arithmetic \\
-The trigger fires only from sheet 4 & [L1] & Exact arithmetic \\
-Frob = T o D, two preimages (2, 5) & [L1] & Exact arithmetic \\
-The doubling map is 2-to-1 & [L1] & Exact arithmetic \\
-The six slopes \(\varepsilon_p^{(k)}\) & [L1] & Exact arithmetic \\
-The bracket \(\varepsilon_{29} < \varepsilon_c < \varepsilon_{28}\) & [L1] & Exact arithmetic \\
-The gap \(41/2,691,200\) & [L1] & Exact arithmetic \\
-The recurrence \(n \mapsto 4n + 1\) & [L1] & Exact arithmetic \\
-The Crease is the generator & [L2] & Structural thesis \\
-The space is the discrete base of the tensor probe & [L2] & Structural identification \\
-Collatz coverage & [Open] & The conjecture
+\midrule
+Doubling is two-to-one onto $\{0,2,4\}$ & \Lone & Prop.~\ref{prop:double} \\
+The trigger lands on an odd sheet & \Lone & Prop.~\ref{prop:odd} \\
+The trigger is determined mod 18, not mod 6 & \Lone & Prop.~\ref{prop:mod18} \\
+Sheet 3 is a dead end; sheets 1, 5 branch & \Lone & Thm.~\ref{thm:branch} \\
+Children form the ladder $c \mapsto 4c+1$ & \Lone & Thm.~\ref{thm:ladder} \\
+Children cycle through sheets $1 \to 5 \to 3$ & \Lone & Thm.~\ref{thm:cycle} \\
+One child in three is a dead end & \Lone & Cor.~\ref{cor:third} \\
+The sheets are the discrete base for counting & \Ltwo & Interpretation \\
+Collatz coverage & \Open & The conjecture \\
+\bottomrule
 \end{tabular}
 \end{center}
 
-\section{Lean 4 Formalization}
+\section{Lean 4 formalization}
+
+The statements are proved over $\mathbb{N}$, not over a hand-built type of
+sheets, so they speak about the integers themselves. Only core Lean~4 is used.
+Each proof is \texttt{omega} or \texttt{decide}. The file compiles without
+errors, warnings or \texttt{sorry} under Lean~4.37.1.
 
 \begin{verbatim}
-import Mathlib
+namespace ArithmeticMedium.SixSheet
 
-namespace MEADium.SixSheetSpace
+/-! Doubling on sheets -/
 
-/-- The six sheets. -/
-inductive Sheet where
-  | s0 | s1 | s2 | s3 | s4 | s5
-  deriving DecidableEq, Repr
+theorem double_image (k : Nat) :
+    2 * k % 6 = 0 \/ 2 * k % 6 = 2 \/ 2 * k % 6 = 4 := by omega
 
-/-- The doubling operator on sheets. -/
-def double : Sheet -> Sheet
-  | .s0 => .s0
-  | .s1 => .s2
-  | .s2 => .s4
-  | .s3 => .s0
-  | .s4 => .s2
-  | .s5 => .s4
+theorem double_fibre (k : Nat) : 2 * (k + 3) % 6 = 2 * k % 6 := by omega
 
-/-- The trigger on sheets: defined only from s4. -/
-def trigger : Sheet -> Option Sheet
-  | .s4 => some .s1
-  | _ => none
+/-! The trigger -/
 
-/-- The Frobenius: trigger after double. -/
-def frob (k : Sheet) : Option Sheet := trigger (double k)
+theorem trigger_odd (n : Nat) (h : n % 6 = 4) :
+    (n - 1) / 3 % 2 = 1 /\ 3 * ((n - 1) / 3) + 1 = n := by omega
 
-/-- The Frobenius fires from exactly two sheets: s2 and s5. -/
-theorem frob_two_preimages :
-    frob .s2 = some .s1 /\ frob .s5 = some .s1 := by
-    native_decide
+theorem trigger_mod18_4  (n : Nat) (h : n % 18 = 4)  : (n - 1) / 3 % 6 = 1 := by omega
+theorem trigger_mod18_10 (n : Nat) (h : n % 18 = 10) : (n - 1) / 3 % 6 = 3 := by omega
+theorem trigger_mod18_16 (n : Nat) (h : n % 18 = 16) : (n - 1) / 3 % 6 = 5 := by omega
 
-theorem frob_others_none :
-    frob .s0 = none /\ frob .s1 = none /\ frob .s3 = none /\ frob .s4 = none := by
-    native_decide
+/-- Sheet 4 does not determine the sheet of the trigger. -/
+theorem trigger_not_mod6 :
+    (10 - 1) / 3 % 6 = 3 /\ (16 - 1) / 3 % 6 = 5 /\ (22 - 1) / 3 % 6 = 1 := by
+  decide
 
-/-- The doubling map is 2-to-1 (kernel generated by s3). -/
-theorem double_two_to_one :
-    double .s2 = double .s5 := by
-    native_decide
+/-! Branching rule -/
 
-/-- The Crease. -/
-noncomputable def crease : Rat := 1 / 3200
+theorem mult3_dead_end (m k : Nat) (h : m % 3 = 0) : Not (2 ^ k * m % 6 = 4) := by
+  have h3 : 2 ^ k * m % 3 = 0 := by
+    rw [Nat.mul_mod, h, Nat.mul_zero, Nat.zero_mod]
+  generalize 2 ^ k * m = x at h3 |-
+  omega
 
-/-- The slope at rung p, sheet k. -/
-def slope (p : Nat) (k : Nat) : Rat :=
-  1 / (2 * (p : Rat) + (k : Rat))^2
+theorem sheet1_gate (m : Nat) (h : m % 6 = 1) : 4 * m % 6 = 4 := by omega
+theorem sheet5_gate (m : Nat) (h : m % 6 = 5) : 2 * m % 6 = 4 := by omega
 
-/-- The Crease is bracketed by p=29 and p=28 at sheet 0. -/
-theorem crease_bracket :
-    slope 29 0 < crease /\ crease < slope 28 0 := by
-    norm_num [crease, slope]
+/-- Sheet 4 recurs every second doubling and is left by every single one. -/
+theorem gate_period (x : Nat) (h : x % 6 = 4) :
+    4 * x % 6 = 4 /\ 2 * x % 6 = 2 := by omega
 
-/-- The gap at p=29, sheet 0. -/
-theorem gap29 :
-    crease - slope 29 0 = (41 : Rat) / 2691200 := by
-    norm_num [crease, slope]
+/-! The ladder and its sheet cycle -/
 
-/-- The ladder recurrence: n -> 4n + 1 for n >= 5. -/
-theorem ladder_recurrence (n : Nat) (hn : n >= 5) :
-    (4 * n + 1) = (4 * n + 1) := by
-  rfl
+/-- If 3c + 1 = x, then 3(4c + 1) + 1 = 4x: two more doublings give the next child. -/
+theorem ladder_step (x c : Nat) (h : 3 * c + 1 = x) :
+    3 * (4 * c + 1) + 1 = 4 * x := by omega
 
-end MEADium.SixSheetSpace
+theorem cycle_1 (c : Nat) (h : c % 6 = 1) : (4 * c + 1) % 6 = 5 := by omega
+theorem cycle_5 (c : Nat) (h : c % 6 = 5) : (4 * c + 1) % 6 = 3 := by omega
+theorem cycle_3 (c : Nat) (h : c % 6 = 3) : (4 * c + 1) % 6 = 1 := by omega
+
+/-! First child by m mod 18 (m > 1) -/
+
+theorem first_child_1  (m : Nat) (h : m % 18 = 1)  : (4 * m - 1) / 3 % 6 = 1 := by omega
+theorem first_child_7  (m : Nat) (h : m % 18 = 7)  : (4 * m - 1) / 3 % 6 = 3 := by omega
+theorem first_child_13 (m : Nat) (h : m % 18 = 13) : (4 * m - 1) / 3 % 6 = 5 := by omega
+theorem first_child_5  (m : Nat) (h : m % 18 = 5)  : (2 * m - 1) / 3 % 6 = 3 := by omega
+theorem first_child_11 (m : Nat) (h : m % 18 = 11) : (2 * m - 1) / 3 % 6 = 1 := by omega
+theorem first_child_17 (m : Nat) (h : m % 18 = 17) : (2 * m - 1) / 3 % 6 = 5 := by omega
+
+end ArithmeticMedium.SixSheet
 \end{verbatim}
 
-\section{Conclusion}
-
-We have constructed the six-sheet space: the residue classes modulo 6 with the doubling and trigger operators. The trigger fires only from sheet 4. The Frobenius fires from sheets 2 and 5, because the doubling map modulo 6 is 2-to-1. The six slopes come from the Crease ladder. The Crease is the generator, not the gate. The mixed-exponent alignment is exact arithmetic in the space. The six-sheet space is the discrete base of the tensor probe.
-
-The paper does not claim a proof of Collatz. It constructs the space and locates the questions on it.
-
-The space is the object.
-The Frobenius is two-to-one.
-The slopes are the Crease.
-The tensor probe is the arena.
+\section*{Acknowledgments}
+Drafting and computational checks were assisted by AI tools. All statements
+were verified by direct computation.
 
 \begin{thebibliography}{9}
-
-\bibitem{Scholze2026}
-P.~Scholze,
-``Remark on absolute shtukas,''
-MathOverflow (10 December 2026).
-
-\bibitem{Drinfeld1974}
-V.~Drinfeld,
-``Elliptic modules,''
-\textit{Matematicheskii Sbornik} \textbf{94}, 594--627 (1974).
-
-\bibitem{Lafforgue2002}
-L.~Lafforgue,
-``Chtoucas de Drinfeld et correspondance de Langlands,''
-\textit{Inventiones Mathematicae} \textbf{147}, 1--241 (2002).
-
-\bibitem{Ford1938}
-L.~R.~Ford,
-``Fractions,''
-\textit{American Mathematical Monthly} \textbf{45}, 586--601 (1938).
-
-\bibitem{OpenAI2026}
-{OpenAI},
-``Euclidean Geometry in the Asymptotic Spectrum of Tensors,''
-Preprint (2026).
 
 \bibitem{Lines2026}
 K.~Lines,
 ``The Arithmetic Medium: Topological Structure of the Reverse Collatz Tree,''
 Preprint (2026).
+
+\bibitem{Lagarias1985}
+J.~C.~Lagarias,
+``The $3x+1$ problem and its generalizations,''
+\textit{American Mathematical Monthly} \textbf{92}(1), 3--23 (1985).
+
+\bibitem{Wirsching1998}
+G.~J.~Wirsching,
+\textit{The Dynamical System Generated by the $3n+1$ Function},
+Lecture Notes in Mathematics \textbf{1681}, Springer (1998).
+
+\bibitem{ApplegateLagarias1995}
+D.~Applegate and J.~C.~Lagarias,
+``Density bounds for the $3x+1$ problem. I. Tree-search method,''
+\textit{Mathematics of Computation} \textbf{64}(209), 411--426 (1995).
+
+\bibitem{KrasikovLagarias2003}
+I.~Krasikov and J.~C.~Lagarias,
+``Bounds for the $3x+1$ problem using difference inequalities,''
+\textit{Acta Arithmetica} \textbf{109}(3), 237--258 (2003).
 
 \end{thebibliography}
 
