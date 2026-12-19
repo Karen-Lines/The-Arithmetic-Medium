@@ -22,7 +22,7 @@ Every claim in the current papers carries one of three labels:
 | --- | --- | --- |
 | [The Six-Sheet Space](Papers/The_Six-Sheet_Space.tex) | L1, Lean-checked | How doubling and the trigger act on residues mod 6 and mod 18; which nodes branch; the ladder c → 4c + 1 of children, and its sheet cycle 1 → 5 → 3 |
 | [Mod-3 Balance in the Reverse Collatz Tree](Papers/Mod3_Balance_Reverse_Collatz_Tree.tex) | L1 and L2, with an Open conjecture | An exact identity linking mod-3 balance of the tree's levels to their mod-9 split; data to depth 109 supporting square-root balance |
-| [The Arithmetic Medium](Papers/Arithmetic_Medium.tex) | Revision in progress | The tree, its two moves, the address (ST, OP), the Hexagonal Lemma, and the prime corral data |
+| [The Arithmetic Medium](Papers/Arithmetic_Medium.tex) | L1, Lean-checked | The tree and its two moves; the address (ST, OP); doubling adds one to the depth; trigger parents and children; the Hexagonal Lemma; the Parity Fulcrum of even perfect numbers; trajectory data for the first 100,000 primes |
 | [The Definition of Number](Papers/The_Definition_of_Number.tex) | Essay | A viewpoint on numbers as slices of a binary process; no theorems claimed |
 
 ### How the current work relates to the literature
@@ -35,10 +35,11 @@ Every claim in the current papers carries one of three labels:
 
 ## Reproducing the results
 
-**Lean.** [`Lean/SixSheet.lean`](Lean/SixSheet.lean) holds every theorem of the Six-Sheet paper, stated over the natural numbers. It needs core Lean 4 only, with no Mathlib, and compiles without errors, warnings or `sorry` under Lean 4.37.1:
+**Lean.** [`Lean/SixSheet.lean`](Lean/SixSheet.lean) holds every theorem of the Six-Sheet paper, and [`Lean/ArithmeticMedium.lean`](Lean/ArithmeticMedium.lean) the L1 theorems of *The Arithmetic Medium*, stated over the natural numbers. Both need core Lean 4 only, with no Mathlib, and compile without errors, warnings or `sorry` under Lean 4.37.1:
 
 ```
 lean Lean/SixSheet.lean
+lean Lean/ArithmeticMedium.lean
 ```
 
 **Python.** [`python/collatz_levels_deep.py`](python/collatz_levels_deep.py) produces every number in the Mod-3 Balance note. It compiles a short C routine, so it needs a C compiler; on macOS, run `xcode-select --install`.
@@ -82,7 +83,7 @@ The earlier Lean files, Python scripts and figures are in the archive too. The L
 
 ```
 Papers/      current papers (.tex, with PDFs)
-Lean/        SixSheet.lean
+Lean/        SixSheet.lean, ArithmeticMedium.lean
 python/      collatz_levels_deep.py, prime_gap_analysis.py
 archive/
   papers/    earlier papers
