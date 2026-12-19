@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Lone}{\textsf{[L1]}}
+\newcommand{\Open}{\textsf{[Open]}}
+
+\title{\textbf{The Arithmetic Medium:}\\[4pt]
+       \large Foundations of the Reverse Collatz Tree}
+\author{Karen Lines\\[2pt]
+        \small Independent Researcher, Victoria, BC, Canada}
+\date{Revised, December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We set out the basic objects of the Arithmetic Medium: the reverse Collatz
+tree, generated from $1$ by doubling and the trigger $m \mapsto (m-1)/3$, and
+the address $(ST(n), OP(n))$ of each integer, its stopping time and odd part.
+We prove the facts that later papers build on. Doubling adds exactly one to the
+depth. Every odd $n > 1$ has a trigger parent, and every trigger child is odd.
+For odd $n$, three steps take $n^2$ to the centered hexagonal number
+$(3n^2+1)/4$. For an even perfect number $P$ with $p \ge 4$, the odd steps
+from $P - 1$ and $P + 1$ are followed by exactly one and exactly two halvings.
+Each of these is formalized in Lean~4 with no unproved steps. We also record
+data on the trajectories of the first $100{,}000$ primes, and note that depth
+does not follow addition. This paper does not attempt to prove the Collatz
+conjecture.
+\end{abstract}
+
+\section{Introduction}
+
+The Collatz map sends $n$ to $n/2$ if $n$ is even and to $3n+1$ if $n$ is odd.
+The Collatz conjecture asserts that every positive integer reaches $1$
+\cite{Lagarias1985}. Instead of following trajectories forward, the Arithmetic
+Medium grows them backward from $1$, as a tree. This paper fixes the
+definitions and the elementary facts that the later papers use:
+\emph{The Six-Sheet Space} \cite{LinesSixSheet}, on how the tree branches
+modulo $6$ and $18$, and \emph{Mod-3 Balance in the Reverse Collatz Tree}
+\cite{LinesMod3}, on how its levels spread over residues modulo powers of~$3$.
+
+Each claim is marked \Lone{} (exact arithmetic, proved here) or \Open{}
+(not proved). Section~\ref{sec:lean} lists the Lean~4 formalization.
+
+\section{The reverse tree and the address \Lone}
+
+\begin{definition}[The reverse Collatz tree]
+The tree is generated from the root $1$ by two moves:
+\begin{enumerate}
+  \item \textbf{Double:} $n \mapsto 2n$.
+  \item \textbf{Trigger:} $m \mapsto (m-1)/3$, allowed if and only if
+        $m \equiv 4 \pmod 6$ (the \emph{Parity Gate}) and $m > 4$
+        (the \emph{Eddy Guard}).
+\end{enumerate}
+\end{definition}
+
+For $n \ge 1$ let $ST(n)$ be the number of steps of the Collatz map needed to
+first reach $1$ (with $ST(n) = \infty$ if $n$ never does), and let $OP(n)$ be
+the odd part of $n$, so that $n = 2^a\, OP(n)$ with $OP(n)$ odd. The pair
+$(ST(n), OP(n))$ is the \emph{address} of $n$.
+
+\begin{proposition}\label{prop:tree}
+The nodes of the reverse tree are exactly the integers $n$ with
+$ST(n) < \infty$. Each node $n \ne 1$ has a unique parent, namely its Collatz
+image, and lies at depth $ST(n)$. Level $d$ of the tree is therefore the fiber
+$F_d = \{ n : ST(n) = d \}$, whose sizes form OEIS A005186 \cite{OEIS}.
+\end{proposition}
+
+\begin{proof}
+Each move inverts one Collatz step: doubling inverts $n \mapsto n/2$, and the
+trigger inverts $c \mapsto 3c+1$, its child being an odd $c$ with
+$3c + 1 = m$. So a path from $1$ to $n$ in the tree, read backward, is a
+trajectory from $n$ to $1$. Conversely, a trajectory from $n$ that first
+reaches $1$ after $d$ steps passes through $1$ only at its end. Its steps
+therefore never include $1 \mapsto 4$, the one step whose inverse is the
+trigger at $m = 4$ that the Eddy Guard excludes. Read backward, it is a path of
+length $d$ from $1$ to $n$. The parent of $n$ is its unique Collatz image.
+\end{proof}
+
+\begin{proposition}[Doubling and depth]\label{prop:double}
+For every $a \ge 0$ and $m \ge 1$, $a$ steps take $2^a m$ to $m$. Hence
+$ST(2^a m) = a + ST(m)$, and in particular $ST(n) = v_2(n) + ST(OP(n))$, where
+$v_2(n)$ is the exponent of $2$ in $n$.
+\end{proposition}
+
+\begin{proof}
+$2^{a} m$ is even for $a \ge 1$, and halving it gives $2^{a-1} m$. Induct on
+$a$.
+\end{proof}
+
+So every integer lies in the doubling column $\{2^a m : a \ge 0\}$ of its odd
+part $m$, and its depth is the depth of $m$ plus its height in the column.
+
+\section{The trigger \Lone}
+
+\begin{proposition}[Trigger parents]\label{prop:parent}
+Every odd $n > 1$ has the trigger parent $3n + 1$. It satisfies
+$3n + 1 \equiv 4 \pmod 6$ and $3n + 1 > 4$, and the trigger returns $n$.
+\end{proposition}
+
+\begin{proof}
+Write $n = 2k + 1$ with $k \ge 1$. Then $3n + 1 = 6k + 4 \ge 10$, and
+$(3n + 1 - 1)/3 = n$.
+\end{proof}
+
+\begin{proposition}[Trigger children]\label{prop:child}
+If $m \equiv 4 \pmod 6$, then $(m-1)/3$ is an odd integer $c$ with
+$3c + 1 = m$.
+\end{proposition}
+
+\begin{proof}
+Write $m = 6j + 4$. Then $(m-1)/3 = 2j + 1$.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:parent} holds for every odd number, so it says nothing
+special about primes: an odd prime $p > 3$ enters the tree through $3p + 1$
+exactly as every odd number does. Likewise, two odd numbers $p$ and $q$ with
+$p + q = 2n$ have trigger parents whose midpoint is $3n + 1$, and odd numbers
+two apart have trigger parents six apart. These are identities of the affine
+map $n \mapsto 3n + 1$, not facts about the Goldbach or twin prime problems.
+Which odd nodes have trigger children of their own is decided by residues
+modulo~$6$ and $18$; see \cite{LinesSixSheet}.
+\end{remark}
+
+\section{The Hexagonal Lemma \Lone}
+
+\begin{theorem}[Hexagonal Lemma]\label{thm:hex}
+Let $n = 2k + 1$ be odd. Then three Collatz steps take $n^2$ to
+\[
+\frac{3n^2 + 1}{4} = 3k^2 + 3k + 1,
+\]
+the $k$-th centered hexagonal number. This number is odd, and the three steps
+are one odd step followed by exactly two halvings.
+\end{theorem}
+
+\begin{proof}
+Since $n$ is odd, $n^2 \equiv 1 \pmod 8$, so $3n^2 + 1 \equiv 4 \pmod 8$. Thus
+$3n^2 + 1$ is divisible by $4$ but not by $8$, and the two halvings that follow
+the odd step reach the odd number $(3n^2+1)/4$. Finally,
+$3(2k+1)^2 + 1 = 12k^2 + 12k + 4 = 4(3k^2 + 3k + 1)$.
+\end{proof}
+
+\begin{corollary}
+For odd $n > 1$, $ST(n^2) = 3 + ST(3k^2 + 3k + 1)$, where $n = 2k + 1$.
+\end{corollary}
+
+\begin{remark}[Depth does not follow addition]
+Depth carries no additive structure. Among all sums $a + b = c$ with
+$a \le b < 1{,}500$, the equation $ST(a) + ST(b) = ST(c)$ holds for $0.39\%$
+of the pairs with $\gcd(a,b) = 1$ and for $0.36\%$ of the others. Isolated
+instances, such as $ST(3^2) + ST(4^3) = 19 + 6 = 25 = ST(5^4)$, occur at
+this background rate and carry no structural meaning.
+\end{remark}
+
+\section{Even perfect numbers \Lone}
+
+Let $P = 2^{p-1} M_p$ be an even perfect number, where $M_p = 2^p - 1$ is a
+Mersenne prime. By Proposition~\ref{prop:double},
+\[
+OP(P) = M_p, \qquad ST(P) = ST(M_p) + p - 1 .
+\]
+
+\begin{proposition}[Parity Fulcrum]\label{prop:fulcrum}
+Let $p \ge 3$, so that $P \equiv 0 \pmod 4$. Then the odd step from $P - 1$
+reaches $3(P-1) + 1$, which is followed by exactly one halving. If moreover
+$p \ge 4$, then $P \equiv 0 \pmod 8$, and the odd step from $P + 1$ reaches
+$3(P+1) + 1$, which is followed by exactly two halvings.
+\end{proposition}
+
+\begin{proof}
+If $P \equiv 0 \pmod 4$, then $3(P - 1) + 1 \equiv 2 \pmod 4$. If
+$P \equiv 0 \pmod 8$, then $3(P+1) + 1 \equiv 4 \pmod 8$. For $p \ge 4$,
+$2^{p-1}$ is divisible by $8$.
+\end{proof}
+
+The condition $p \ge 4$ is needed: for $P = 28$ ($p = 3$), the odd step from
+$29$ reaches $88 = 8 \cdot 11$, which is followed by three halvings.
+
+\begin{remark}[Depth of Mersenne primes] \Open
+Whether $ST(M_p)/p$ converges as $p \to \infty$ is not known. Across the
+Mersenne exponents from $107$ to $11{,}213$, it ranges from $12.99$ to
+$13.73$. No structural property of perfect numbers with respect to the peak
+$9232$ holds in general. The trajectories of the perfect numbers for
+$p = 5, 31, 61, 107$ pass through it, and those for
+$p = 2, 3, 7, 13, 17, 19, 89, 127$ do not.
+\end{remark}
+
+\section{The trajectories of the first 100{,}000 primes \Lone}
+
+We followed the Collatz trajectory of each of the first $100{,}000$ primes, up
+to $1{,}299{,}709$, and recorded whether it passes through $5$ and through
+$9232$, the largest value reached by the trajectory of $27$:
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Trajectory & Primes & Share \\
+\midrule
+passes through $5$ & 93{,}690 & 93.69\% \\
+\quad of which also through $9232$ & 39{,}318 & 39.32\% \\
+\quad of which not through $9232$ & 54{,}372 & 54.37\% \\
+passes through neither & 6{,}310 & 6.31\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every trajectory through $9232$ also passes through $5$, since the trajectory
+of $9232$ itself does. Among these primes, $20{,}499$ ($20.50\%$) belong to a
+twin prime pair. The script
+\url{python/prime_gap_analysis.py} reproduces
+these counts.
+
+\section{Lean formalization}\label{sec:lean}
+
+The file \texttt{Lean/ArithmeticMedium.lean} proves, over the natural numbers,
+the statements marked \Lone{} above except the data of the last section and
+the counting in the remarks. It uses core Lean~4 only, and compiles under
+Lean~4.37.1 with no errors, no warnings and no \texttt{sorry}.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Lean theorem & Statement \\
+\midrule
+\texttt{collatz\_double}, \texttt{halve\_power} & Proposition~\ref{prop:double} \\
+\texttt{trigger\_parent} & Proposition~\ref{prop:parent} \\
+\texttt{trigger\_child} & Proposition~\ref{prop:child} \\
+\texttt{odd\_square\_mod\_eight}, \texttt{hexagonal\_steps} & Theorem~\ref{thm:hex} \\
+\texttt{hexagonal\_value} & Theorem~\ref{thm:hex} \\
+\texttt{fulcrum\_below}, \texttt{fulcrum\_above} & Proposition~\ref{prop:fulcrum} \\
+\texttt{perfect\_mod\_eight} & Proposition~\ref{prop:fulcrum} \\
+\texttt{fulcrum\_exception} & the case $P = 28$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The stopping time $ST$ itself is not defined in the Lean file: its definition
+by recursion would need the Collatz conjecture to terminate. The file works
+instead with the iterates of the map, which is all that the statements above
+require.
+
+\section{Status}
+
+\begin{center}
+\begin{tabular}{lcl}
+\toprule
+\textbf{Claim} & \textbf{Status} & \textbf{Where} \\
+\midrule
+Nodes of the tree are the integers that reach 1 & \Lone & Prop.~\ref{prop:tree} \\
+$ST(2^a m) = a + ST(m)$ & \Lone & Prop.~\ref{prop:double}; Lean \\
+Trigger parents and children & \Lone & Props.~\ref{prop:parent}, \ref{prop:child}; Lean \\
+Hexagonal Lemma & \Lone & Thm.~\ref{thm:hex}; Lean \\
+Parity Fulcrum ($p \ge 4$) & \Lone & Prop.~\ref{prop:fulcrum}; Lean \\
+Prime trajectory counts & \Lone & Computation \\
+Convergence of $ST(M_p)/p$ & \Open & Remark \\
+Collatz conjecture & \Open & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Acknowledgments}
+Drafting, the computational checks and the Lean formalization were assisted by
+AI tools. Every numerical statement was produced by computation.
+
+\begin{thebibliography}{9}
+
+\bibitem{Lagarias1985}
+J.~C.~Lagarias,
+``The $3x+1$ problem and its generalizations,''
+\textit{American Mathematical Monthly} \textbf{92}(1), 3--23 (1985).
+
+\bibitem{OEIS}
+OEIS Foundation Inc., Sequence A005186, \textit{The On-Line Encyclopedia of
+Integer Sequences}, \url{https://oeis.org/A005186}.
+
+\bibitem{LinesSixSheet}
+K.~Lines,
+``The Six-Sheet Space: Residues Modulo 6 and the Branching of the Reverse
+Collatz Tree,'' preprint (2026).
+
+\bibitem{LinesMod3}
+K.~Lines,
+``Mod-3 Balance in the Reverse Collatz Tree: An Exact Identity with the Mod-9
+Split, and Square-Root Data to Depth 109,'' research note (2026).
+
+\end{thebibliography}
+
+\end{document}
