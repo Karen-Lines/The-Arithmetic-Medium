@@ -23,7 +23,6 @@ Every claim in the current papers carries one of three labels:
 | [The Six-Sheet Space](Papers/The_Six-Sheet_Space.tex) | L1, Lean-checked | How doubling and the trigger act on residues mod 6 and mod 18; which nodes branch; the ladder c → 4c + 1 of children, and its sheet cycle 1 → 5 → 3 |
 | [Mod-3 Balance in the Reverse Collatz Tree](Papers/Mod3_Balance_Reverse_Collatz_Tree.tex) | L1 and L2, with an Open conjecture | An exact identity linking mod-3 balance of the tree's levels to their mod-9 split; data to depth 109 supporting square-root balance |
 | [The Arithmetic Medium](Papers/Arithmetic_Medium.tex) | L1, Lean-checked | The tree and its two moves; the address (ST, OP); doubling adds one to the depth; trigger parents and children; the Hexagonal Lemma; the Parity Fulcrum of even perfect numbers; trajectory data for the first 100,000 primes |
-| [The Definition of Number](Papers/The_Definition_of_Number.tex) | Essay | A viewpoint on numbers as slices of a binary process; no theorems claimed |
 
 ### How the current work relates to the literature
 
@@ -69,6 +68,7 @@ The [`archive/`](archive/) folder keeps the project's earlier, exploratory paper
 | The Goldbach-Beal Hybrid | Rests on numerical coincidences between constants. |
 | The Mersenne Ladder | Its digit facts are false: for p > 5, M_p ends in 1 or 7. |
 | The Radical Spectrum | Mersenne triples have ABC quality below 1, which makes them ordinary, not maximal. |
+| [The Definition of Number](Papers/The_Definition_of_Number.tex) | Essay | Its Lean file assumes the Collatz conjecture as an axiom. |
 
 Two ideas from these papers did not survive testing, and none of the current work relies on them:
 
