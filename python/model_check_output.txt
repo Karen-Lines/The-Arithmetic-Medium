@@ -1,0 +1,7 @@
+levels built: 0..63, N_63 = 1661989
+model rules, k=2, t=3..59: 0 mismatches
+model rules, k=3, t=3..59: 0 mismatches
+model rules, k=4, t=3..59: 0 mismatches
+model rules, k=5, t=3..59: 0 mismatches
+N_{d+2} = N_{d+1} + b_d fails for d in 0..61 at: [1]
+residue recursions fail for d in 1..61 at: [2]
