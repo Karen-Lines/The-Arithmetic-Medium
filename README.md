@@ -68,7 +68,7 @@ The [`archive/`](archive/) folder keeps the project's earlier, exploratory paper
 | The Goldbach-Beal Hybrid | Rests on numerical coincidences between constants. |
 | The Mersenne Ladder | Its digit facts are false: for p > 5, M_p ends in 1 or 7. |
 | The Radical Spectrum | Mersenne triples have ABC quality below 1, which makes them ordinary, not maximal. |
-| [The Definition of Number](Papers/The_Definition_of_Number.tex) | Essay | Its Lean file assumes the Collatz conjecture as an axiom. |
+| The Definition of Number | Its Lean file assumes the Collatz conjecture as an axiom. |
 
 Two ideas from these papers did not survive testing, and none of the current work relies on them:
 
